@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FreshTrack – Food Waste Reduction & Expiry Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN / REGISTER (front-end demo only) -->
+<div id="auth">
+  <div class="auth-card">
+    <div class="logo">🌿 FreshTrack</div>
+    <p class="muted">Track food. Beat the expiry date. Waste less.</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Log in</button>
+      <button class="tab" data-tab="register">Register</button>
+    </div>
+    <form id="authForm">
+      <input id="authName" placeholder="Full name" class="hidden">
+      <input id="authEmail" type="email" placeholder="Email address" required>
+      <input id="authPass" type="password" placeholder="Password (min 4 characters)" minlength="4" required>
+      <button class="btn primary" id="authBtn">Log in</button>
+      <p class="muted small">Demo only: no real account is created. Data stays in your browser.</p>
+    </form>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="logo">🌿 FreshTrack</div>
+    <nav>
+      <a href="#" data-page="dashboard" class="active">📊 Dashboard</a>
+      <a href="#" data-page="add">➕ Add Food</a>
+      <a href="#" data-page="inventory">🧺 Inventory</a>
+      <a href="#" data-page="alerts">🔔 Expiry Alerts</a>
+      <a href="#" data-page="ai">🤖 Smart Tips (AI)</a>
+      <a href="#" data-page="analytics">📈 Waste Analytics</a>
+    </nav>
+    <button class="btn ghost" id="logoutBtn">Log out</button>
+  </aside>
+
+  <div id="main">
+    <header>
+      <button id="menuBtn" aria-label="Menu">☰</button>
+      <div id="userChip"></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="welcome">
+        <div>
+          <h1 id="welcomeText">Welcome back</h1>
+          <p>Here is what needs your attention today.</p>
+        </div>
+        <button class="btn light" data-go="add">+ Add food item</button>
+      </div>
+      <div class="grid4" id="statCards"></div>
+      <div class="grid2">
+        <div class="card"><h3>Inventory health</h3><div id="donutBox"></div></div>
+        <div class="card"><h3>Waste-saving progress</h3><div id="progressBox"></div></div>
+      </div>
+      <div class="card">
+        <h3>Food-saving tips</h3>
+        <div class="grid3" id="tipsBox"></div>
+      </div>
+    </section>
+
+    <!-- ADD / EDIT -->
+    <section class="page" id="page-add">
+      <h1 id="formTitle">Add food item</h1>
+      <form class="card form" id="foodForm">
+        <input type="hidden" id="editId">
+        <label>Food name<input id="fName" required placeholder="e.g. Fresh milk"></label>
+        <label>Category
+          <select id="fCat">
+            <option>Dairy</option><option>Fruits</option><option>Vegetables</option><option>Meat & Fish</option>
+            <option>Bakery</option><option>Grains & Pulses</option><option>Beverages</option><option>Snacks</option><option>Other</option>
+          </select>
+        </label>
+        <label>Quantity<input id="fQty" type="number" min="1" value="1" required></label>
+        <label>Storage location
+          <select id="fLoc"><option>Fridge</option><option>Freezer</option><option>Pantry</option><option>Shelf</option><option>Counter</option></select>
+        </label>
+        <label>Purchase date<input id="fBuy" type="date" required></label>
+        <label>Expiry date<input id="fExp" type="date" required></label>
+        <div class="form-actions">
+          <button class="btn primary" type="submit" id="saveBtn">Save item</button>
+          <button class="btn ghost dark" type="button" id="cancelEdit">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="page" id="page-inventory">
+      <h1>Food inventory</h1>
+      <div class="card">
+        <div class="toolbar">
+          <input id="search" placeholder="🔍 Search food...">
+          <select id="filterStatus">
+            <option value="all">All statuses</option><option value="fresh">Fresh</option><option value="soon">Expiring in 7 days</option>
+            <option value="critical">Expiring in 3 days</option><option value="expired">Expired</option><option value="consumed">Consumed</option>
+          </select>
+          <select id="filterCat"><option value="all">All categories</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Food</th><th>Category</th><th>Qty</th><th>Purchased</th><th>Expiry</th><th>Days left</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="page" id="page-alerts">
+      <h1>Expiry alerts</h1>
+      <div id="alertsBox"></div>
+    </section>
+
+    <!-- AI -->
+    <section class="page" id="page-ai">
+      <h1>Smart recommendations <span class="badge">Prototype</span></h1>
+      <div class="note">This feature is a demonstration prototype that uses simple rule-based JavaScript logic. It is not a trained AI model.</div>
+      <div id="aiBox"></div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="page" id="page-analytics">
+      <h1>Waste analytics</h1>
+      <div class="grid4" id="anStats"></div>
+      <div class="grid2">
+        <div class="card"><h3>Last 7 days</h3><div id="weekChart"></div></div>
+        <div class="card"><h3>Last 4 weeks</h3><div id="monthChart"></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>🌿 FreshTrack</strong> – Food Waste Reduction and Expiry Management System<br>
+      <span class="small">Academic project · HTML, CSS, JavaScript &amp; Local Storage</span>
+    </footer>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
